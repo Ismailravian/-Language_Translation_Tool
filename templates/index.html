@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern language translator app — translate text between 15+ languages instantly with copy and text-to-speech support.">
+    <title>LinguaFlow — Translator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="12" fill="url(#logo-grad)"/>
+                    <text x="50%" y="55%" dominant-baseline="central" text-anchor="middle" fill="white" font-size="20" font-weight="700" font-family="Inter">L</text>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>LinguaFlow</h1>
+            </div>
+            <p class="tagline">Seamless translations, beautifully delivered</p>
+        </header>
+
+        <!-- Main translator card -->
+        <main class="translator-card" id="translator-card">
+            <!-- Language selectors row -->
+            <div class="lang-selector-row" id="lang-selector-row">
+                <div class="lang-group">
+                    <label for="source-lang">Source Language</label>
+                    <div class="select-wrapper">
+                        <select id="source-lang">
+                            <option value="auto">Auto Detect</option>
+                            <option value="en" selected>English</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ar">Arabic</option>
+                            <option value="zh">Chinese</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="hi">Hindi</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="es">Spanish</option>
+                            <option value="tr">Turkish</option>
+                            <option value="fa">Persian</option>
+                        </select>
+                        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+                    </div>
+                </div>
+
+                <button class="swap-btn" id="swap-btn" title="Swap languages" onclick="swapLanguages()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+                    </svg>
+                </button>
+
+                <div class="lang-group">
+                    <label for="target-lang">Target Language</label>
+                    <div class="select-wrapper">
+                        <select id="target-lang">
+                            <option value="ur" selected>Urdu</option>
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                            <option value="zh">Chinese</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="hi">Hindi</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="es">Spanish</option>
+                            <option value="tr">Turkish</option>
+                            <option value="fa">Persian</option>
+                        </select>
+                        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text areas -->
+            <div class="text-panels" id="text-panels">
+                <!-- Input panel -->
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Enter text</span>
+                        <span class="char-count" id="char-count">0 / 500</span>
+                    </div>
+                    <textarea id="input-text" placeholder="Type or paste text here…" maxlength="500" rows="6"></textarea>
+                    <div class="panel-actions">
+                        <button class="icon-btn" id="clear-btn" title="Clear text" onclick="clearInput()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                        <button class="icon-btn" id="speak-input-btn" title="Listen to input" onclick="speakText('input')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Translate button (center) -->
+                <div class="translate-btn-wrapper">
+                    <button class="translate-btn" id="translate-btn" onclick="translateText()">
+                        <svg class="translate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+                        <span>Translate</span>
+                    </button>
+                </div>
+
+                <!-- Output panel -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Translation</span>
+                        <div class="loading-dots" id="loading-dots" style="display:none;">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="output-text" id="output-text">
+                        <p class="placeholder-text">Your translated text will appear here…</p>
+                    </div>
+                    <div class="panel-actions">
+                        <button class="icon-btn" id="copy-btn" title="Copy translation" onclick="copyText()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                            <span class="copy-tooltip" id="copy-tooltip">Copied!</span>
+                        </button>
+                        <button class="icon-btn" id="speak-output-btn" title="Listen to translation" onclick="speakText('output')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error toast -->
+            <div class="error-toast" id="error-toast"></div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Powered by <strong>MyMemory Translation API</strong> · Built with ♥</p>
+        </footer>
+    </div>
+
+    <script>
+        // ─── Character count ──────────────────────────────────────
+        const inputText = document.getElementById('input-text');
+        const charCount = document.getElementById('char-count');
+
+        inputText.addEventListener('input', () => {
+            charCount.textContent = `${inputText.value.length} / 500`;
+        });
+
+        // ─── Translate ────────────────────────────────────────────
+        async function translateText() {
+            const text = inputText.value.trim();
+            const source = document.getElementById('source-lang').value;
+            const target = document.getElementById('target-lang').value;
+            const outputEl = document.getElementById('output-text');
+            const btn = document.getElementById('translate-btn');
+            const dots = document.getElementById('loading-dots');
+
+            if (!text) {
+                showError('Please enter some text to translate.');
+                return;
+            }
+
+            // UI feedback
+            btn.classList.add('loading');
+            btn.disabled = true;
+            dots.style.display = 'flex';
+            outputEl.innerHTML = '';
+
+            try {
+                const res = await fetch('/translate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, source, target })
+                });
+                const data = await res.json();
+
+                if (data.error && !data.translated) {
+                    showError(data.error);
+                    outputEl.innerHTML = '<p class="placeholder-text">Translation failed. Try again.</p>';
+                } else {
+                    outputEl.innerHTML = `<p class="translated-result">${escapeHtml(data.translated)}</p>`;
+                }
+            } catch (err) {
+                showError('Network error. Please check your connection.');
+                outputEl.innerHTML = '<p class="placeholder-text">Could not connect to server.</p>';
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+                dots.style.display = 'none';
+            }
+        }
+
+        // ─── Swap Languages ───────────────────────────────────────
+        function swapLanguages() {
+            const src = document.getElementById('source-lang');
+            const tgt = document.getElementById('target-lang');
+
+            if (src.value === 'auto') {
+                showError('Cannot swap when source is set to Auto Detect.');
+                return;
+            }
+
+            const btn = document.getElementById('swap-btn');
+            btn.classList.add('spinning');
+            setTimeout(() => btn.classList.remove('spinning'), 500);
+
+            [src.value, tgt.value] = [tgt.value, src.value];
+        }
+
+        // ─── Copy ─────────────────────────────────────────────────
+        function copyText() {
+            const outputEl = document.getElementById('output-text');
+            const result = outputEl.querySelector('.translated-result');
+            if (!result) return;
+
+            navigator.clipboard.writeText(result.textContent).then(() => {
+                const tooltip = document.getElementById('copy-tooltip');
+                tooltip.classList.add('show');
+                setTimeout(() => tooltip.classList.remove('show'), 1500);
+            });
+        }
+
+        // ─── Text-to-Speech (via Google Translate TTS proxy) ─────
+        let currentAudio = null;
+
+        function speakText(type) {
+            // Stop any currently playing audio
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            let text = '';
+            let lang = '';
+
+            if (type === 'input') {
+                text = inputText.value.trim();
+                lang = document.getElementById('source-lang').value;
+                if (lang === 'auto') lang = 'en';
+            } else {
+                const result = document.getElementById('output-text').querySelector('.translated-result');
+                if (result) text = result.textContent;
+                lang = document.getElementById('target-lang').value;
+            }
+
+            if (!text) return;
+
+            // Use backend proxy for TTS (supports all languages)
+            const audioUrl = `/speak?text=${encodeURIComponent(text)}&lang=${lang}`;
+            currentAudio = new Audio(audioUrl);
+            currentAudio.play().catch(() => {
+                showError('Text-to-speech is not available for this language.');
+            });
+        }
+
+        // ─── Clear ────────────────────────────────────────────────
+        function clearInput() {
+            inputText.value = '';
+            charCount.textContent = '0 / 500';
+            document.getElementById('output-text').innerHTML = '<p class="placeholder-text">Your translated text will appear here…</p>';
+        }
+
+        // ─── Error Toast ──────────────────────────────────────────
+        function showError(msg) {
+            const toast = document.getElementById('error-toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ─── Escape HTML ──────────────────────────────────────────
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ─── Keyboard shortcut ────────────────────────────────────
+        inputText.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                translateText();
+            }
+        });
+    </script>
+</body>
+</html>
